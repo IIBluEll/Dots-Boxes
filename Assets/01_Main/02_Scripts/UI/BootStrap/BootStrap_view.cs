@@ -66,7 +66,7 @@ namespace DotsAndBoxes.UI
         public override void Clear()
         {
             SetProgress(0f);
-            SetStatus("°ÔÀÓÀ» ÁØºñÇÏ°í ÀÖ½À´Ï´Ù...");
+            SetStatus("ê²Œì„ì„ ì¤€ë¹„í•˜ê³  ìˆìŠµë‹ˆë‹¤...");
             SetRetryInteractable(true);
             HideError();
         }
@@ -98,7 +98,7 @@ namespace DotsAndBoxes.UI
 
             if ( !isValid )
             {
-                Debug.LogError("Bootstrap_viewÀÇ UI ÂüÁ¶°¡ ¼³Á¤µÇÁö ¾Ê¾Ò½À´Ï´Ù." , this);
+                Debug.LogError("Bootstrap_viewì˜ UI ì°¸ì¡°ê°€ ì„¤ì •ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤." , this);
             }
 
             return isValid;

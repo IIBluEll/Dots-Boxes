@@ -22,7 +22,7 @@ namespace DotsAndBoxes.UI
         public void Reset()
         {
             Progress = MIN_PROGRESS;
-            StatusMessage = "°ÔÀÓÀ» ÁØºñÇÏ°í ÀÖ½À´Ï´Ù....";
+            StatusMessage = "ê²Œì„ì„ ì¤€ë¹„í•˜ê³  ìˆìŠµë‹ˆë‹¤....";
             ErrorMessage = string.Empty;
             IsLoading = false;
         }
@@ -30,7 +30,7 @@ namespace DotsAndBoxes.UI
         public void BeginLoading()
         {
             Progress = MIN_PROGRESS;
-            StatusMessage = "°ÔÀÓÀ» ÁØºñÇÏ°í ÀÖ½À´Ï´Ù....";
+            StatusMessage = "ê²Œì„ì„ ì¤€ë¹„í•˜ê³  ìˆìŠµë‹ˆë‹¤....";
             ErrorMessage = string.Empty;
             IsLoading = true;
         }
@@ -51,7 +51,7 @@ namespace DotsAndBoxes.UI
         public void Complete(string statusMessage)
         {
             Progress = MAX_PROGRESS;
-            StatusMessage = string.IsNullOrWhiteSpace(statusMessage) ? "ÁØºñ°¡ ¿Ï·áµÇ¾ú½À´Ï´Ù." : statusMessage;
+            StatusMessage = string.IsNullOrWhiteSpace(statusMessage) ? "ì¤€ë¹„ê°€ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤." : statusMessage;
 
             ErrorMessage = string.Empty;
             IsLoading = false;
@@ -59,8 +59,8 @@ namespace DotsAndBoxes.UI
 
         public void Fail(string errorMessage)
         {
-            ErrorMessage = string.IsNullOrWhiteSpace(errorMessage) ? "°ÔÀÓÀ» ÁØºñÇÏÁö ¸øÇß½À´Ï´Ù." : errorMessage;
-            StatusMessage = "·Î±×ÀÎ¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
+            ErrorMessage = string.IsNullOrWhiteSpace(errorMessage) ? "ê²Œì„ì„ ì¤€ë¹„í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤." : errorMessage;
+            StatusMessage = "ë¡œê·¸ì¸ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.";
             IsLoading = false;
         }
 

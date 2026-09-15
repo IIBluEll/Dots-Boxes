@@ -105,7 +105,7 @@ namespace DotsAndBoxes.UI
             try
             {
                 _presenter.BeginLoading();
-                _presenter.UpdateLoading(INITIAL_PROGRESS , "°ÔÀÓÀ» ÃÊ±âÈ­ÇÏ°í ÀÖ½À´Ï´Ù...");
+                _presenter.UpdateLoading(INITIAL_PROGRESS , "ê²Œì„ì„ ì´ˆê¸°í™”í•˜ê³  ìˆìŠµë‹ˆë‹¤...");
 
                 await Wait_async(LOADING_STEP_DELAY_SECONDS , cancellationToken);
 
@@ -114,11 +114,11 @@ namespace DotsAndBoxes.UI
                 PrepareLobbyScene();
                 await WaitForLobbySceneLoad_async(cancellationToken);
 
-                _presenter.UpdateLoading(SCENE_LOADING_END_PROGRESS , "·Îºñ ÁØºñ°¡ ¿Ï·áµÇ¾ú½À´Ï´Ù.");
+                _presenter.UpdateLoading(SCENE_LOADING_END_PROGRESS , "ë¡œë¹„ ì¤€ë¹„ê°€ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤.");
 
                 await Wait_async(LOADING_STEP_DELAY_SECONDS , cancellationToken);
 
-                _presenter.UpdateLoading(LOGIN_WAIT_PROGRESS , "Google Play Games¿¡ ·Î±×ÀÎÇÏ°í ÀÖ½À´Ï´Ù...");
+                _presenter.UpdateLoading(LOGIN_WAIT_PROGRESS , "Google Play Gamesì— ë¡œê·¸ì¸í•˜ê³  ìˆìŠµë‹ˆë‹¤...");
 
                 await Wait_async(LOADING_STEP_DELAY_SECONDS , cancellationToken);
 
@@ -126,16 +126,16 @@ namespace DotsAndBoxes.UI
 
                 if ( userId == Guid.Empty )
                 {
-                    throw new InvalidOperationException("·Î±×ÀÎÇÑ »ç¿ëÀÚ Á¤º¸°¡ ¿Ã¹Ù¸£Áö ¾Ê½À´Ï´Ù.");
+                    throw new InvalidOperationException("ë¡œê·¸ì¸í•œ ì‚¬ìš©ì ì •ë³´ê°€ ì˜¬ë°”ë¥´ì§€ ì•ŠìŠµë‹ˆë‹¤.");
                 }
 
-                string nickname = string.IsNullOrWhiteSpace(_googlePlayLogin.Nickname) ? "ÇÃ·¹ÀÌ¾î" : _googlePlayLogin.Nickname;
+                string nickname = string.IsNullOrWhiteSpace(_googlePlayLogin.Nickname) ? "í”Œë ˆì´ì–´" : _googlePlayLogin.Nickname;
 
-                _presenter.UpdateLoading(LOGIN_COMPLETE_PROGRESS , $"{nickname}´Ô, È¯¿µÇÕ´Ï´Ù.");
+                _presenter.UpdateLoading(LOGIN_COMPLETE_PROGRESS , $"{nickname}ë‹˜, í™˜ì˜í•©ë‹ˆë‹¤.");
 
                 await Wait_async(LOADING_STEP_DELAY_SECONDS , cancellationToken);
 
-                _presenter.Complete("·ÎµùÀÌ ¿Ï·áµÇ¾ú½À´Ï´Ù.");
+                _presenter.Complete("ë¡œë”©ì´ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤.");
 
                 await Wait_async(FINAL_SCENE_DELAY_SECONDS , cancellationToken);
 
@@ -143,7 +143,7 @@ namespace DotsAndBoxes.UI
             }
             catch ( OperationCanceledException ) when ( cancellationToken.IsCancellationRequested )
             {
-                // Bootstrap ¾À Á¾·á¿¡ µû¸¥ Á¤»ó Ãë¼ÒÀÔ´Ï´Ù.
+                // Bootstrap ì”¬ ì¢…ë£Œì— ë”°ë¥¸ ì •ìƒ ì·¨ì†Œì…ë‹ˆë‹¤.
             }
             catch ( Exception exception )
             {
@@ -168,13 +168,13 @@ namespace DotsAndBoxes.UI
                 return;
             }
 
-            _presenter.UpdateLoading(SCENE_LOADING_START_PROGRESS , "·Îºñ¸¦ ÁØºñÇÏ°í ÀÖ½À´Ï´Ù...");
+            _presenter.UpdateLoading(SCENE_LOADING_START_PROGRESS , "ë¡œë¹„ë¥¼ ì¤€ë¹„í•˜ê³  ìˆìŠµë‹ˆë‹¤...");
 
             _lobbyLoadOperation = SceneManager.LoadSceneAsync(LOBBY_SCENE_NAME);
 
             if ( _lobbyLoadOperation == null )
             {
-                throw new InvalidOperationException("Lobby ¾ÀÀ» ºÒ·¯¿ÀÁö ¸øÇß½À´Ï´Ù.");
+                throw new InvalidOperationException("Lobby ì”¬ì„ ë¶ˆëŸ¬ì˜¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.");
             }
 
             _lobbyLoadOperation.allowSceneActivation = false;
@@ -194,12 +194,12 @@ namespace DotsAndBoxes.UI
                 float normalizedProgress = Mathf.Clamp01(_lobbyLoadOperation.progress / 0.9f);
                 float displayedProgress = Mathf.Lerp(SCENE_LOADING_START_PROGRESS , SCENE_LOADING_END_PROGRESS , normalizedProgress);
 
-                _presenter.UpdateLoading(displayedProgress , "·Îºñ¸¦ ÁØºñÇÏ°í ÀÖ½À´Ï´Ù...");
+                _presenter.UpdateLoading(displayedProgress , "ë¡œë¹„ë¥¼ ì¤€ë¹„í•˜ê³  ìˆìŠµë‹ˆë‹¤...");
 
                 await UniTask.Yield(PlayerLoopTiming.Update , cancellationToken);
             }
 
-            _presenter.UpdateLoading(SCENE_LOADING_END_PROGRESS , "·Îºñ ÁØºñ°¡ ¿Ï·áµÇ¾ú½À´Ï´Ù.");
+            _presenter.UpdateLoading(SCENE_LOADING_END_PROGRESS , "ë¡œë¹„ ì¤€ë¹„ê°€ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤.");
         }
 
         private static async UniTask WaitForMinimumDisplayTime_async(float startedTime , CancellationToken cancellationToken)
@@ -219,7 +219,7 @@ namespace DotsAndBoxes.UI
         {
             if ( _lobbyLoadOperation == null )
             {
-                throw new InvalidOperationException("Lobby ¾À ·Îµù Á¤º¸°¡ ¾ø½À´Ï´Ù.");
+                throw new InvalidOperationException("Lobby ì”¬ ë¡œë”© ì •ë³´ê°€ ì—†ìŠµë‹ˆë‹¤.");
             }
 
             _lobbyLoadOperation.allowSceneActivation = true;
@@ -232,7 +232,7 @@ namespace DotsAndBoxes.UI
                 return exception.Message;
             }
 
-            return "ÀÚµ¿ ·Î±×ÀÎ¿¡ ½ÇÆĞÇß½À´Ï´Ù.\n³×Æ®¿öÅ© »óÅÂ¸¦ È®ÀÎÇÑ ÈÄ ´Ù½Ã ½ÃµµÇØ ÁÖ¼¼¿ä.";
+            return "ìë™ ë¡œê·¸ì¸ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.\në„¤íŠ¸ì›Œí¬ ìƒíƒœë¥¼ í™•ì¸í•œ í›„ ë‹¤ì‹œ ì‹œë„í•´ ì£¼ì„¸ìš”.";
         }
 
         private bool ValidateReferences()
@@ -242,7 +242,7 @@ namespace DotsAndBoxes.UI
 
             if ( !isValid )
             {
-                Debug.LogError("BootstrapUIÀÇ View, GooglePlayLogin ¶Ç´Â HTTPS Server URL ¼³Á¤ÀÌ ¿Ã¹Ù¸£Áö ¾Ê½À´Ï´Ù." , this);
+                Debug.LogError("BootstrapUIì˜ View, GooglePlayLogin ë˜ëŠ” HTTPS Server URL ì„¤ì •ì´ ì˜¬ë°”ë¥´ì§€ ì•ŠìŠµë‹ˆë‹¤." , this);
             }
 
             return isValid;
