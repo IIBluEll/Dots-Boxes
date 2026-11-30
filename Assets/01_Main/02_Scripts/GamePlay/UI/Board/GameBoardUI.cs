@@ -4,7 +4,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace DotsAndBoxes.Gameplay
 {
@@ -20,6 +19,7 @@ namespace DotsAndBoxes.Gameplay
         [SerializeField] private GameBoardAudioFeedback _audioFeedback;
         [SerializeField] private ResultUI _resultUI;
         [SerializeField] private PauseUI _pauseUI;
+        [SerializeField] private string _lobbyScenePath;
 
         [Header("Game Mode")]
         [SerializeField] private bool _useOnlineSession;
@@ -402,7 +402,7 @@ namespace DotsAndBoxes.Gameplay
                 sessionProvider.ResetGameSession();
             }
 
-            SceneManager.LoadScene(LOBBY_SCENE_NAME);
+            ArenaSceneLoader.Load(LOBBY_SCENE_NAME, _lobbyScenePath);
         }
 
         private bool ValidateReferences()

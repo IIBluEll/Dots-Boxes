@@ -169,6 +169,7 @@ namespace DotsAndBoxes.Gameplay
 
             _view.EdgeSelected += OnEdgeSelected;
             _view.ConfirmRequested += OnConfirmRequested;
+            _view.CancelSelectionRequested += OnCancelSelectionRequested;
 
             if ( _session != null )
             {
@@ -191,6 +192,7 @@ namespace DotsAndBoxes.Gameplay
             {
                 _view.EdgeSelected -= OnEdgeSelected;
                 _view.ConfirmRequested -= OnConfirmRequested;
+                _view.CancelSelectionRequested -= OnCancelSelectionRequested;
             }
 
             if ( _session != null )
@@ -262,7 +264,7 @@ namespace DotsAndBoxes.Gameplay
 
         private void RefreshMatchState(DateTimeOffset utcNow)
         {
-            _view.SetTurnTimerVisible(false);
+            _view.SetTurnTimerVisible(_model.MatchState == SERVER_MATCH_STATE_ENUM.ACTIVE && _model.TurnDeadLineUtc.HasValue);
 
             switch ( _model.MatchState )
             {
@@ -329,7 +331,6 @@ namespace DotsAndBoxes.Gameplay
 
             int turnCountdownNumber = _model.GetTurnCountdownNumber(utcNow);
 
-            _view.SetTurnTimerVisible(true);
             _view.ShowTurnTimer(turnCountdownNumber);
         }
 
@@ -378,6 +379,14 @@ namespace DotsAndBoxes.Gameplay
             }
 
             return !_session.HasPendingConfirm || _session.PendingConfirmEdgeId == _model.PreviewEdgeId;
+        }
+
+        private void OnCancelSelectionRequested()
+        {
+            if (_model.HasPreview)
+            {
+                OnEdgeSelected(_model.PreviewEdgeId);
+            }
         }
 
         private void OnEdgeSelected(int edgeId)

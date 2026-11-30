@@ -17,6 +17,9 @@ namespace DotsAndBoxes.Gameplay
         [Space(5f), Header("Texts")]
         [SerializeField] private TMP_Text _resultTxt;
         [SerializeField] private TMP_Text _finalScoreTxt;
+        [SerializeField] private GameObject _scoreCardsObj;
+        [SerializeField] private TMP_Text _localResultScoreTxt;
+        [SerializeField] private TMP_Text _opponentResultScoreTxt;
 
         [Space(5f), Header("Result Image")]
         [SerializeField] private Image _resultImg;
@@ -69,6 +72,7 @@ namespace DotsAndBoxes.Gameplay
         {
             _resultTxt.text = string.Empty;
             _finalScoreTxt.text = string.Empty;
+            ShowScoreCards(false);
             ShowResultImage(null);
         }
 
@@ -101,7 +105,7 @@ namespace DotsAndBoxes.Gameplay
                     throw new ArgumentOutOfRangeException(nameof(localGameResult) , localGameResult , "표시할 수 없는 게임 결과입니다.");
             }
 
-            _finalScoreTxt.text = $"{localPlayerScore} : {opponentScore}";
+            ShowScores(localPlayerScore, opponentScore);
         }
 
         public void ShowSharedLocalResult(
@@ -133,15 +137,38 @@ namespace DotsAndBoxes.Gameplay
                     throw new ArgumentOutOfRangeException(nameof(gameResult) , gameResult , "표시할 수 없는 게임 결과입니다.");
             }
 
-            _finalScoreTxt.text = $"{playerOneScore} : {playerTwoScore}";
+            ShowScores(playerOneScore, playerTwoScore);
         }
 
         public void ShowMessage(string title , string message)
         {
+            ShowScoreCards(false);
             ShowResultImage(null);
             _resultTxt.text = string.IsNullOrWhiteSpace(title) ? "NOTICE" : title;
             _resultTxt.color = _drawResultColor;
             _finalScoreTxt.text = string.IsNullOrWhiteSpace(message) ? "확인 후 Lobby로 이동해 주세요." : message;
+        }
+
+        private void ShowScores(int localScore, int opponentScore)
+        {
+            if (_scoreCardsObj == null || _localResultScoreTxt == null || _opponentResultScoreTxt == null)
+            {
+                _finalScoreTxt.text = $"{localScore} : {opponentScore}";
+                return;
+            }
+
+            _localResultScoreTxt.text = localScore.ToString();
+            _opponentResultScoreTxt.text = opponentScore.ToString();
+            ShowScoreCards(true);
+        }
+
+        private void ShowScoreCards(bool visible)
+        {
+            if (_scoreCardsObj != null)
+            {
+                _scoreCardsObj.SetActive(visible);
+                _finalScoreTxt.gameObject.SetActive(!visible);
+            }
         }
 
         private void OnLobbyButtonClicked()

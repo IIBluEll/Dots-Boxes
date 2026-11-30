@@ -4,7 +4,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace DotsAndBoxes.UI
 {
@@ -14,6 +13,7 @@ namespace DotsAndBoxes.UI
 
         [Header("References")]
         [SerializeField] private MainLobby_view _view;
+        [SerializeField] private string _loadingScenePath;
 
         [Space(5f), Header("Server")]
         [SerializeField] private string _serverUrl = "http://localhost:5049";
@@ -101,7 +101,7 @@ namespace DotsAndBoxes.UI
             try
             {
                 sessionProvider.PrepareGameSession(assignment);
-                SceneManager.LoadScene(LOADING_SCENE_NAME);
+                ArenaSceneLoader.Load(LOADING_SCENE_NAME, _loadingScenePath);
             }
             catch ( Exception exception )
             {
@@ -122,7 +122,7 @@ namespace DotsAndBoxes.UI
             try
             {
                 sessionProvider.PrepareLocalGameSession();
-                SceneManager.LoadScene(LOADING_SCENE_NAME);
+                ArenaSceneLoader.Load(LOADING_SCENE_NAME, _loadingScenePath);
             }
             catch ( Exception exception )
             {

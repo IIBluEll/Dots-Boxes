@@ -23,6 +23,13 @@
       },
       "hash": "f86e26cfdcf9e8805659ec14b82a7175dc3f217a"
     },
+    "com.hm.unity-project-inspector": {
+      "version": "https://github.com/IIBluEll/UnityPackage_Unity_Inspector.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "8c68ea3e85c0b2a632e70e9022f9e310ac74a31a"
+    },
     "com.unity.2d.animation": {
       "version": "13.0.5",
       "depth": 0,

@@ -5,7 +5,6 @@ using System;
 using System.Threading;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace DotsAndBoxes.UI
 {
@@ -18,6 +17,8 @@ namespace DotsAndBoxes.UI
 
         [Header("References")]
         [SerializeField] private TMP_Text _statusTxt;
+        [SerializeField] private string _inGameScenePath;
+        [SerializeField] private string _lobbyScenePath;
 
         [Header("Player Names")]
         [SerializeField] private TMP_Text _localPlayerNameTxt;
@@ -201,7 +202,7 @@ namespace DotsAndBoxes.UI
             }
 
             _isChangingScene = true;
-            SceneManager.LoadScene(IN_GAME_SCENE_NAME);
+            ArenaSceneLoader.Load(IN_GAME_SCENE_NAME, _inGameScenePath);
         }
 
         private void BeginReturnToLobby(string message)
@@ -241,7 +242,7 @@ namespace DotsAndBoxes.UI
                 sessionProvider.ResetGameSession();
             }
 
-            SceneManager.LoadScene(LOBBY_SCENE_NAME);
+            ArenaSceneLoader.Load(LOBBY_SCENE_NAME, _lobbyScenePath);
         }
 
         private void ShowStatus(string status)

@@ -31,10 +31,13 @@ namespace DotsAndBoxes.Gameplay
         [SerializeField] private Color _availableEdgeColor = new Color(0.31f, 0.31f, 0.31f, 1f);
         [SerializeField] private Color _availableBoxColor = new Color(0.55f, 0.55f, 0.55f, 0.56f);
         [SerializeField] private Color _localPreviewEdgeColor = new Color(0.15f, 0.85f, 1f, 1f);
+        [SerializeField] private EDGE_LINE_STYLE_ENUM _availableEdgeStyle = EDGE_LINE_STYLE_ENUM.DASHED;
+        [SerializeField] private EDGE_LINE_STYLE_ENUM _localPreviewEdgeStyle = EDGE_LINE_STYLE_ENUM.SOLID;
         [SerializeField, Range(0f , 1f)] private float _opponentPreviewAlpha = 0.55f;
 
         [Space(5f), Header("Buttons")]
         [SerializeField] private Button _confirmBtn;
+        [SerializeField] private Button _cancelSelectionBtn;
 
         [Space(5f), Header("Player Colors")]
         [SerializeField] private Color _playerOneEdgeColor = new Color(0.1f, 0.45f, 1f, 1f);
@@ -49,6 +52,7 @@ namespace DotsAndBoxes.Gameplay
         [SerializeField] private TMP_Text _opponentScoreTxt;
         [SerializeField] private TMP_Text _turnTxt;
         [SerializeField] private TMP_Text _turnTimerTxt;
+        [SerializeField] private GameObject _turnTimerRootObj;
         [SerializeField] private TMP_Text _connectionStateTxt;
 
         private BoardEdgeButton[] _edgeButtons;
@@ -58,6 +62,7 @@ namespace DotsAndBoxes.Gameplay
 
         public event Action<int> EdgeSelected;
         public event Action ConfirmRequested;
+        public event Action CancelSelectionRequested;
         private void Awake()
         {
             if (!ValidateReferences())
@@ -69,6 +74,10 @@ namespace DotsAndBoxes.Gameplay
             BuildBoard();
 
             _confirmBtn.onClick.AddListener(OnConfirmButtonClicked);
+            if (_cancelSelectionBtn != null)
+            {
+                _cancelSelectionBtn.onClick.AddListener(OnCancelSelectionButtonClicked);
+            }
 
             SetConfirmInteractable(false);
         }
@@ -83,6 +92,11 @@ namespace DotsAndBoxes.Gameplay
             if ( _confirmBtn != null )
             {
                 _confirmBtn.onClick.RemoveListener(OnConfirmButtonClicked);
+            }
+
+            if (_cancelSelectionBtn != null)
+            {
+                _cancelSelectionBtn.onClick.RemoveListener(OnCancelSelectionButtonClicked);
             }
 
             for (int i = 0; i < _edgeButtons.Length; i++)
@@ -155,12 +169,13 @@ namespace DotsAndBoxes.Gameplay
 
         public void SetTurnTimerVisible(bool isVisible)
         {
-            if ( _turnTimerTxt.gameObject.activeSelf == isVisible )
+            GameObject timerObj = _turnTimerRootObj != null ? _turnTimerRootObj : _turnTimerTxt.gameObject;
+            if ( timerObj.activeSelf == isVisible )
             {
                 return;
             }
 
-            _turnTimerTxt.gameObject.SetActive(isVisible);
+            timerObj.SetActive(isVisible);
         }
 
         public void ShowTurnTimer(int turnCountdownNumber)
@@ -210,13 +225,13 @@ namespace DotsAndBoxes.Gameplay
         public void ShowAvailableEdge(int edgeId)
         {
             BoardEdgeButton edgeBtn = GetEdgeButton(edgeId);
-            edgeBtn.SetVisual(_availableEdgeColor, EDGE_LINE_STYLE_ENUM.DASHED, true);
+            edgeBtn.SetVisual(_availableEdgeColor, _availableEdgeStyle, true);
         }
 
         public void ShowLocalPreviewEdge(int edgeId)
         {
             BoardEdgeButton edgeBtn = GetEdgeButton(edgeId);
-            edgeBtn.SetVisual(_localPreviewEdgeColor, EDGE_LINE_STYLE_ENUM.SOLID, true);
+            edgeBtn.SetVisual(_localPreviewEdgeColor, _localPreviewEdgeStyle, true);
         }
 
         public void ShowOpponentPreviewEdge(int edgeId , PLAYER_INDEX_ENUM opponentPlayerIndex)
@@ -242,7 +257,13 @@ namespace DotsAndBoxes.Gameplay
         public void SetConfirmInteractable(bool isInteractable)
         {
             _confirmBtn.interactable = isInteractable;
+            if (_cancelSelectionBtn != null)
+            {
+                _cancelSelectionBtn.interactable = isInteractable;
+            }
         }
+
+        private void OnCancelSelectionButtonClicked() => CancelSelectionRequested?.Invoke();
 
         public void SetBoardInteractable(bool isInteractable)
         {

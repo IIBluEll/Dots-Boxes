@@ -4,7 +4,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace DotsAndBoxes.UI
 {
@@ -25,6 +24,7 @@ namespace DotsAndBoxes.UI
         [Header("References")]
         [SerializeField] private Bootstrap_view _view;
         [SerializeField] private GooglePlayLogin _googlePlayLogin;
+        [SerializeField] private string _nextScenePath;
 
         [Space(5f), Header("Server")]
         [SerializeField] private string _serverUrl = "https://game.hmlee4135.cloud";
@@ -170,7 +170,7 @@ namespace DotsAndBoxes.UI
 
             _presenter.UpdateLoading(SCENE_LOADING_START_PROGRESS , "로비를 준비하고 있습니다...");
 
-            _lobbyLoadOperation = SceneManager.LoadSceneAsync(LOBBY_SCENE_NAME);
+            _lobbyLoadOperation = ArenaSceneLoader.Load_async(LOBBY_SCENE_NAME, _nextScenePath);
 
             if ( _lobbyLoadOperation == null )
             {
