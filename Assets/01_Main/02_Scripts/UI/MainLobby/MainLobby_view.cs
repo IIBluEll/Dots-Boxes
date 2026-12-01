@@ -11,6 +11,7 @@ namespace DotsAndBoxes.UI
         [Header("Buttons")]
         [SerializeField] private Button _quickMatchBtn;
         [SerializeField] private Button _localMatchBtn;
+        [SerializeField] private Button _aiPracticeBtn;
         [SerializeField] private Button _matchMakingCancelBtn;
         [SerializeField] private Button _matchMakingErrorConfirmBtn;
         [SerializeField] private Button _settingBtn;
@@ -30,6 +31,7 @@ namespace DotsAndBoxes.UI
 
         public event Action QuickMatchRequested;
         public event Action LocalMatchRequested;
+        public event Action AiPracticeRequested;
         public event Action MatchMakingCancelRequested;
         public event Action SettingOpenRequested;
         public event Action SettingCloseRequested;
@@ -48,12 +50,20 @@ namespace DotsAndBoxes.UI
 
             _quickMatchBtn.onClick.AddListener(OnQuickMatchActioned);
             _localMatchBtn.onClick.AddListener(OnLocalMatchActioned);
+            _aiPracticeBtn?.onClick.AddListener(OnAiPracticeActioned);
             _matchMakingCancelBtn.onClick.AddListener(OnMatchMakingCancelActioned);
             _matchMakingErrorConfirmBtn.onClick.AddListener(OnMatchMakingErrorConfirmActioned);
             _settingBtn.onClick.AddListener(OnSettingOpenActioned);
             _settingCloseBtn.onClick.AddListener(OnSettingCloseActioned);
-            _bgmToggle.onValueChanged.AddListener(OnBgmToggleValueChangedActioned);
-            _sfxToggle.onValueChanged.AddListener(OnSfxToggleValueChangedActioned);
+            if ( _bgmToggle != null )
+            {
+                _bgmToggle.onValueChanged.AddListener(OnBgmToggleValueChangedActioned);
+            }
+
+            if ( _sfxToggle != null )
+            {
+                _sfxToggle.onValueChanged.AddListener(OnSfxToggleValueChangedActioned);
+            }
 
             Clear();
         }
@@ -68,6 +78,11 @@ namespace DotsAndBoxes.UI
             if ( _localMatchBtn != null )
             {
                 _localMatchBtn.onClick.RemoveListener(OnLocalMatchActioned);
+            }
+
+            if ( _aiPracticeBtn != null )
+            {
+                _aiPracticeBtn.onClick.RemoveListener(OnAiPracticeActioned);
             }
 
             if ( _matchMakingCancelBtn != null )
@@ -102,6 +117,7 @@ namespace DotsAndBoxes.UI
 
             QuickMatchRequested = null;
             LocalMatchRequested = null;
+            AiPracticeRequested = null;
             MatchMakingCancelRequested = null;
             SettingOpenRequested = null;
             SettingCloseRequested = null;
@@ -113,6 +129,7 @@ namespace DotsAndBoxes.UI
         {
             SetQuickMatchInteractable(true);
             SetLocalMatchInteractable(true);
+            SetAiPracticeInteractable(true);
             SetMatchMakingCancelInteractable(true);
             SetWaitMatchingVisible(false);
             SetMatchMakingErrorVisible(false);
@@ -127,6 +144,14 @@ namespace DotsAndBoxes.UI
         public void SetLocalMatchInteractable(bool isInteractable)
         {
             _localMatchBtn.interactable = isInteractable;
+        }
+
+        public void SetAiPracticeInteractable(bool isInteractable)
+        {
+            if ( _aiPracticeBtn != null )
+            {
+                _aiPracticeBtn.interactable = isInteractable;
+            }
         }
 
         public void SetMatchMakingCancelInteractable(bool isInteractable)
@@ -151,8 +176,15 @@ namespace DotsAndBoxes.UI
 
         public void SetAudioToggleStates(bool isBgmEnabled , bool isSfxEnabled)
         {
-            _bgmToggle.SetIsOnWithoutNotify(isBgmEnabled);
-            _sfxToggle.SetIsOnWithoutNotify(isSfxEnabled);
+            if ( _bgmToggle != null )
+            {
+                _bgmToggle.SetIsOnWithoutNotify(isBgmEnabled);
+            }
+
+            if ( _sfxToggle != null )
+            {
+                _sfxToggle.SetIsOnWithoutNotify(isSfxEnabled);
+            }
         }
 
         public void ShowMatchMakingError(string errorMessage)
@@ -172,6 +204,11 @@ namespace DotsAndBoxes.UI
         private void OnLocalMatchActioned()
         {
             LocalMatchRequested?.Invoke();
+        }
+
+        private void OnAiPracticeActioned()
+        {
+            AiPracticeRequested?.Invoke();
         }
 
         private void OnMatchMakingCancelActioned()
@@ -270,6 +307,8 @@ namespace DotsAndBoxes.UI
 
         private bool ValidateReferences()
         {
+            bool hasAudioControls = (_bgmToggle != null && _sfxToggle != null) ||
+                (_settingRootObj != null && _settingRootObj.GetComponentInChildren<AudioSettingsUI>(true) != null);
             bool isValid =
                 _quickMatchBtn != null &&
                 _localMatchBtn != null &&
@@ -277,8 +316,7 @@ namespace DotsAndBoxes.UI
                 _matchMakingErrorConfirmBtn != null &&
                 _settingBtn != null &&
                 _settingCloseBtn != null &&
-                _bgmToggle != null &&
-                _sfxToggle != null &&
+                hasAudioControls &&
                 _waitMatchingRootObj != null &&
                 _matchMakingErrorRootObj != null &&
                 _settingRootObj != null &&

@@ -143,16 +143,26 @@ namespace DotsAndBoxes.Gameplay
 
         public void PrepareLocalGameSession()
         {
+            PrepareOfflineGameSession("플레이어 1", "플레이어 2", false);
+        }
+
+        public void PrepareAiGameSession(string localDisplayName)
+        {
+            PrepareOfflineGameSession(GetDisplayName(localDisplayName, "플레이어"), "AI", true);
+        }
+
+        private void PrepareOfflineGameSession(string localDisplayName, string opponentDisplayName, bool isAiMatch)
+        {
             if ( _gameSession != null )
             {
                 throw new InvalidOperationException(
                     "다른 게임 Session이 이미 준비되어 있습니다.");
             }
 
-            _gameSession = new LocalGameSession();
+            _gameSession = isAiMatch ? new AiGameSession() : new LocalGameSession();
 
-            LocalDisplayName = "플레이어 1";
-            OpponentDisplayName = "플레이어 2";
+            LocalDisplayName = localDisplayName;
+            OpponentDisplayName = opponentDisplayName;
 
             _matchmakingSession?.Dispose();
             _matchmakingSession = null;

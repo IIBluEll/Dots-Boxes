@@ -51,8 +51,15 @@ namespace DotsAndBoxes.Gameplay
         [FormerlySerializedAs("_playerTwoScoreTxt")]
         [SerializeField] private TMP_Text _opponentScoreTxt;
         [SerializeField] private TMP_Text _turnTxt;
+        [SerializeField] private Image _turnBadgeImg;
+        [SerializeField] private Sprite _localTurnSprite;
+        [SerializeField] private Sprite _opponentTurnSprite;
         [SerializeField] private TMP_Text _turnTimerTxt;
         [SerializeField] private GameObject _turnTimerRootObj;
+        [SerializeField] private RectTransform _turnTimerFillRectTrans;
+        [SerializeField] private GameObject _turnTimerTrackObj;
+        [SerializeField] private TMP_Text _localPlayerNameTxt;
+        [SerializeField] private TMP_Text _opponentNameTxt;
         [SerializeField] private TMP_Text _connectionStateTxt;
 
         private BoardEdgeButton[] _edgeButtons;
@@ -141,10 +148,27 @@ namespace DotsAndBoxes.Gameplay
             _opponentScoreTxt.text = $"{opponentScore}";
         }
 
+        public void ShowPlayerNames(string localDisplayName, string opponentDisplayName)
+        {
+            if ( _localPlayerNameTxt != null )
+            {
+                _localPlayerNameTxt.text = localDisplayName;
+            }
+
+            if ( _opponentNameTxt != null )
+            {
+                _opponentNameTxt.text = opponentDisplayName;
+            }
+        }
+
         public void ShowMatchStatus(string status)
         {
             _turnTxt.text = status;
             _turnTxt.color = Color.white;
+            if ( _turnBadgeImg != null )
+            {
+                _turnBadgeImg.sprite = _localTurnSprite;
+            }
         }
 
         public void ShowCurrentTurn(
@@ -159,9 +183,21 @@ namespace DotsAndBoxes.Gameplay
             {
                 _turnTxt.text = isPlayerOneTurn ? "플레이어 1 턴" : "플레이어 2 턴";
             }
+            else if ( _turnBadgeImg != null )
+            {
+                _turnTxt.text = isLocalPlayerTurn ? "플레이어 턴입니다" : "상대방 턴입니다";
+            }
             else
             {
                 _turnTxt.text = isLocalPlayerTurn ? "플레이어 턴" : "상대방 턴";
+            }
+
+            if ( _turnBadgeImg != null )
+            {
+                bool useBlueBadge = isSharedLocalGame ? isPlayerOneTurn : isLocalPlayerTurn;
+                _turnBadgeImg.sprite = useBlueBadge ? _localTurnSprite : _opponentTurnSprite;
+                _turnTxt.color = Color.white;
+                return;
             }
 
             _turnTxt.color = isPlayerOneTurn ? _playerOneEdgeColor : _playerTwoEdgeColor;
@@ -178,18 +214,40 @@ namespace DotsAndBoxes.Gameplay
             timerObj.SetActive(isVisible);
         }
 
-        public void ShowTurnTimer(int turnCountdownNumber)
+        public void ShowTurnTimer(double remainingSeconds, double? turnDurationSeconds)
         {
-            _turnTimerTxt.text = $"{turnCountdownNumber}";
+            bool showProgress = turnDurationSeconds > 0 && _turnTimerFillRectTrans != null && _turnTimerTrackObj != null;
+            if ( _turnTimerTrackObj != null && _turnTimerTrackObj.activeSelf != showProgress )
+            {
+                _turnTimerTrackObj.SetActive(showProgress);
+            }
+
+            if ( showProgress )
+            {
+                double duration = turnDurationSeconds.Value;
+                remainingSeconds = Math.Min(remainingSeconds, duration);
+                _turnTimerFillRectTrans.anchorMax = new Vector2((float)(remainingSeconds / duration), 1);
+            }
+
+            int seconds = (int)Math.Ceiling(remainingSeconds);
+            _turnTimerTxt.SetText("{0:0}", seconds);
         }
 
         public void SetConnectionStateVisible(bool isVisible)
         {
-            _connectionStateTxt.gameObject.SetActive(isVisible);
+            if ( _connectionStateTxt != null )
+            {
+                _connectionStateTxt.gameObject.SetActive(isVisible);
+            }
         }
 
         public void ShowConnectionState(GAME_SESSION_CONNECTION_STATE_ENUM connectionState)
         {
+            if ( _connectionStateTxt == null )
+            {
+                return;
+            }
+
             switch (connectionState)
             {
                 case GAME_SESSION_CONNECTION_STATE_ENUM.DISCONNECTED:
@@ -453,8 +511,7 @@ namespace DotsAndBoxes.Gameplay
                _localPlayerScoreTxt != null &&
                _opponentScoreTxt != null &&
                _turnTxt != null &&
-               _turnTimerTxt != null &&
-               _connectionStateTxt != null;
+               _turnTimerTxt != null;
 
             if (!isValid)
             {

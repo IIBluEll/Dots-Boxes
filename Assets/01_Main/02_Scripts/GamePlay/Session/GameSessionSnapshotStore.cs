@@ -211,6 +211,7 @@ namespace DotsAndBoxes.Gameplay
                 PlayerOneScore = snapshot.PlayerOneScore ,
                 PlayerTwoScore = snapshot.PlayerTwoScore ,
                 TurnDeadlineUtc = snapshot.TurnDeadlineUtc ,
+                TurnDurationSeconds = snapshot.TurnDurationSeconds ,
                 PlayerOneTimeoutCount = snapshot.PlayerOneTimeoutCount ,
                 PlayerTwoTimeoutCount = snapshot.PlayerTwoTimeoutCount ,
                 GameResult = snapshot.GameResult

@@ -136,10 +136,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: DotsAndBoxes.Gameplay::DotsAndBoxes.Gameplay.BoardEdgeButton
   _edgeBtn: {fileID: 743739193486507276}
   _visibleLineImg: {fileID: 3800541762369067341}
-  _horizontalDashedEdgeSprite: {fileID: 21300000, guid: 524e3d090035ea949b63ebcdaa795171, type: 3}
-  _verticalDashedEdgeSprite: {fileID: 21300000, guid: 4775936aadff9434e9dfe9165442340a, type: 3}
-  _horizontalSolidEdgeSprite: {fileID: 21300000, guid: 6b902ae78427ef34f8bcb16f931eadf7, type: 3}
-  _verticalSolidEdgeSprite: {fileID: 21300000, guid: 6d641edce5cd00340a920f9dbb82b2d2, type: 3}
+  _horizontalDashedEdgeSprite: {fileID: 21300000, guid: 4dee471344d45b10ab2d03f8a53ef5be, type: 3}
+  _verticalDashedEdgeSprite: {fileID: 21300000, guid: 0ca53a47e13e52cbae11e0909426a791, type: 3}
+  _horizontalSolidEdgeSprite: {fileID: 21300000, guid: 981380120ac551c790a2c62e40a76873, type: 3}
+  _verticalSolidEdgeSprite: {fileID: 21300000, guid: b0770fe030a75ffa861a91c4089c6594, type: 3}
 --- !u!1 &8751410522069788607
 GameObject:
   m_ObjectHideFlags: 0

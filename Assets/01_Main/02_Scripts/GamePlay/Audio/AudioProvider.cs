@@ -14,6 +14,7 @@ namespace DotsAndBoxes.Gameplay.Audio
         private const string BGM_VOLUME_KEY = "Audio.BgmVolume";
         private const string SFX_VOLUME_KEY = "Audio.SfxVolume";
 
+        private const float VOLUME_SAVE_DELAY = 0.35f;
         private const float DEFAULT_BGM_VOLUME = 0.3f;
         private const float DEFAULT_VOLUME = 1f;
         private const float MINIMUM_DECIBELS = -80f;
@@ -29,6 +30,9 @@ namespace DotsAndBoxes.Gameplay.Audio
         private float _masterVolume = DEFAULT_VOLUME;
         private float _bgmVolume = DEFAULT_BGM_VOLUME;
         private float _sfxVolume = DEFAULT_VOLUME;
+        private bool _hasStarted;
+        private bool _hasPendingVolumeSave;
+        private float _volumeSaveDeadline;
 
         public static AudioProvider Instance { get; private set; }
 
@@ -55,6 +59,20 @@ namespace DotsAndBoxes.Gameplay.Audio
             LoadVolumeSettings();
         }
 
+        private void Start()
+        {
+            _hasStarted = true;
+            ApplyVolumes();
+        }
+
+        private void Update()
+        {
+            if ( _hasPendingVolumeSave && Time.unscaledTime >= _volumeSaveDeadline )
+            {
+                SaveVolumeSettings();
+            }
+        }
+
         private void OnDestroy()
         {
             if (Instance == this)
@@ -67,13 +85,13 @@ namespace DotsAndBoxes.Gameplay.Audio
         {
             if (isPaused)
             {
-                PlayerPrefs.Save();
+                SaveVolumeSettings();
             }
         }
 
         private void OnApplicationQuit()
         {
-            PlayerPrefs.Save();
+            SaveVolumeSettings();
         }
 
         public void PlayPlaylist()
@@ -120,21 +138,21 @@ namespace DotsAndBoxes.Gameplay.Audio
         {
             _masterVolume = Mathf.Clamp01(normalizedVolume);
             PlayerPrefs.SetFloat(MASTER_VOLUME_KEY , _masterVolume);
-            ApplyVolumes();
+            OnVolumeChanged();
         }
 
         public void SetBgmVolume(float normalizedVolume)
         {
             _bgmVolume = Mathf.Clamp01(normalizedVolume);
             PlayerPrefs.SetFloat(BGM_VOLUME_KEY , _bgmVolume);
-            ApplyVolumes();
+            OnVolumeChanged();
         }
 
         public void SetSfxVolume(float normalizedVolume)
         {
             _sfxVolume = Mathf.Clamp01(normalizedVolume);
             PlayerPrefs.SetFloat(SFX_VOLUME_KEY , _sfxVolume);
-            ApplyVolumes();
+            OnVolumeChanged();
         }
 
         public void SetBgmEnabled(bool isEnabled)
@@ -152,6 +170,18 @@ namespace DotsAndBoxes.Gameplay.Audio
         public void SaveVolumeSettings()
         {
             PlayerPrefs.Save();
+            _hasPendingVolumeSave = false;
+        }
+
+        private void OnVolumeChanged()
+        {
+            if ( _hasStarted )
+            {
+                ApplyVolumes();
+            }
+
+            _hasPendingVolumeSave = true;
+            _volumeSaveDeadline = Time.unscaledTime + VOLUME_SAVE_DELAY;
         }
 
         private void LoadVolumeSettings()
@@ -159,8 +189,6 @@ namespace DotsAndBoxes.Gameplay.Audio
             _masterVolume = PlayerPrefs.GetFloat(MASTER_VOLUME_KEY , DEFAULT_VOLUME);
             _bgmVolume = PlayerPrefs.GetFloat(BGM_VOLUME_KEY , DEFAULT_BGM_VOLUME);
             _sfxVolume = PlayerPrefs.GetFloat(SFX_VOLUME_KEY , DEFAULT_VOLUME);
-
-            ApplyVolumes();
         }
 
         private void ApplyVolumes()

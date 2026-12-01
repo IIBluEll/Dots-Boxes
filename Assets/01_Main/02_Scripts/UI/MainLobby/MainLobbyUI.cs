@@ -22,6 +22,7 @@ namespace DotsAndBoxes.UI
         private MainLobby_presenter _presenter;
         private CancellationTokenSource _cancellationTokenSource;
         private GooglePlayLogin _googleLogin;
+        private bool _isStartingAiPractice;
 
         private void Awake()
         {
@@ -67,6 +68,7 @@ namespace DotsAndBoxes.UI
             {
                 _presenter.MatchFound -= OnMatchFoundActioned;
                 _presenter.LocalMatchRequested -= OnLocalMatchActioned;
+                _presenter.AiPracticeRequested -= OnAiPracticeActioned;
                 _presenter.MatchMakingFailed -= OnMatchMakingFailedActioned;
                 _presenter.Dispose();
                 _presenter = null;
@@ -84,6 +86,7 @@ namespace DotsAndBoxes.UI
 
             _presenter.MatchFound += OnMatchFoundActioned;
             _presenter.LocalMatchRequested += OnLocalMatchActioned;
+            _presenter.AiPracticeRequested += OnAiPracticeActioned;
             _presenter.MatchMakingFailed += OnMatchMakingFailedActioned;
             _presenter.Open();
         }
@@ -127,6 +130,34 @@ namespace DotsAndBoxes.UI
             catch ( Exception exception )
             {
                 Debug.LogException(exception , this);
+            }
+        }
+
+        private void OnAiPracticeActioned()
+        {
+            if ( _isStartingAiPractice )
+            {
+                return;
+            }
+
+            OnlineSessionProvider sessionProvider = OnlineSessionProvider.Instance;
+            if ( sessionProvider == null || sessionProvider.HasGameSession )
+            {
+                return;
+            }
+
+            _isStartingAiPractice = true;
+            try
+            {
+                sessionProvider.PrepareAiGameSession(_googleLogin.Nickname);
+                ArenaSceneLoader.Load(LOADING_SCENE_NAME, _loadingScenePath);
+            }
+            catch ( Exception exception )
+            {
+                sessionProvider.ResetGameSession();
+                _isStartingAiPractice = false;
+                Debug.LogException(exception, this);
+                _view.ShowMatchMakingError("AI 연습을 시작할 수 없습니다.");
             }
         }
 

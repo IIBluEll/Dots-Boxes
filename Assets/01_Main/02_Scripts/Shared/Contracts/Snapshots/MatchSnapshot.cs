@@ -28,6 +28,7 @@ namespace DotsAndBoxes.Shared
         public int PlayerTwoScore { get; set; }
 
         public DateTimeOffset? TurnDeadlineUtc { get; set; }
+        public double? TurnDurationSeconds { get; set; }
         public int PlayerOneTimeoutCount { get; set; }
         public int PlayerTwoTimeoutCount { get; set; }
 

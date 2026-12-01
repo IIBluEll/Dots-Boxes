@@ -25,6 +25,7 @@ namespace DotsAndBoxes.UI
 
         public event Action<MatchAssignment> MatchFound;
         public event Action LocalMatchRequested;
+        public event Action AiPracticeRequested;
         public event Action<Exception> MatchMakingFailed;
 
         public MainLobby_presenter(MainLobby_model model , MainLobby_view view , IOnlineSession session , CancellationToken cancellationToken,
@@ -73,6 +74,7 @@ namespace DotsAndBoxes.UI
 
             MatchFound = null;
             LocalMatchRequested = null;
+            AiPracticeRequested = null;
             MatchMakingFailed = null;
             _isDisposed = true;
         }
@@ -86,6 +88,7 @@ namespace DotsAndBoxes.UI
 
             _view.QuickMatchRequested += OnQuickMatchActioned;
             _view.LocalMatchRequested += OnLocalMatchActioned;
+            _view.AiPracticeRequested += OnAiPracticeActioned;
             _view.MatchMakingCancelRequested += OnMatchMakingCancelActioned;
             _view.SettingOpenRequested += OnSettingOpenActioned;
             _view.SettingCloseRequested += OnSettingCloseActioned;
@@ -105,6 +108,7 @@ namespace DotsAndBoxes.UI
 
             _view.QuickMatchRequested -= OnQuickMatchActioned;
             _view.LocalMatchRequested -= OnLocalMatchActioned;
+            _view.AiPracticeRequested -= OnAiPracticeActioned;
             _view.MatchMakingCancelRequested -= OnMatchMakingCancelActioned;
             _view.SettingOpenRequested -= OnSettingOpenActioned;
             _view.SettingCloseRequested -= OnSettingCloseActioned;
@@ -149,6 +153,14 @@ namespace DotsAndBoxes.UI
             }
 
             LocalMatchRequested?.Invoke();
+        }
+
+        private void OnAiPracticeActioned()
+        {
+            if ( !_isDisposed && !_model.IsMatchMaking )
+            {
+                AiPracticeRequested?.Invoke();
+            }
         }
 
         private void OnSettingOpenActioned()
@@ -294,6 +306,7 @@ namespace DotsAndBoxes.UI
         {
             _view.SetQuickMatchInteractable(!_model.IsMatchMaking);
             _view.SetLocalMatchInteractable(!_model.IsMatchMaking);
+            _view.SetAiPracticeInteractable(!_model.IsMatchMaking);
             _view.SetMatchMakingCancelInteractable(_model.IsMatchMaking && !_isPreparingSession && !_isCancellingMatchMaking && _session != null);
             _view.SetWaitMatchingVisible(_model.IsMatchMaking);
         }

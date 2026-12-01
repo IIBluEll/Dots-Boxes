@@ -20,6 +20,8 @@ namespace DotsAndBoxes.Gameplay
         [SerializeField] private GameObject _scoreCardsObj;
         [SerializeField] private TMP_Text _localResultScoreTxt;
         [SerializeField] private TMP_Text _opponentResultScoreTxt;
+        [SerializeField] private TMP_Text _localResultNameTxt;
+        [SerializeField] private TMP_Text _opponentResultNameTxt;
 
         [Space(5f), Header("Result Image")]
         [SerializeField] private Image _resultImg;
@@ -74,6 +76,19 @@ namespace DotsAndBoxes.Gameplay
             _finalScoreTxt.text = string.Empty;
             ShowScoreCards(false);
             ShowResultImage(null);
+        }
+
+        public void ShowPlayerNames(string localDisplayName, string opponentDisplayName)
+        {
+            if ( _localResultNameTxt != null )
+            {
+                _localResultNameTxt.text = localDisplayName;
+            }
+
+            if ( _opponentResultNameTxt != null )
+            {
+                _opponentResultNameTxt.text = opponentDisplayName;
+            }
         }
 
         public void ShowResult(

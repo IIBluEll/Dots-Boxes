@@ -100,7 +100,7 @@ namespace DotsAndBoxes.UI
 
             try
             {
-                ShowStatus("서버에 연결하고 있습니다...");
+                ShowStatus(_gameSession is AiGameSession ? "AI 대전을 준비하고 있습니다..." : "서버에 연결하고 있습니다...");
                 await _gameSession.Start_async(cancellationToken);
 
                 if ( _isChangingScene )

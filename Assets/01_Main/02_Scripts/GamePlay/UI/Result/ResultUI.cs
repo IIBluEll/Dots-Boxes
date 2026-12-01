@@ -43,6 +43,14 @@ namespace DotsAndBoxes.Gameplay
             _resultPresenter.Dispose();
         }
 
+        public void ShowPlayerNames(string localDisplayName, string opponentDisplayName)
+        {
+            if ( _resultView != null )
+            {
+                _resultView.ShowPlayerNames(localDisplayName, opponentDisplayName);
+            }
+        }
+
         public void ShowResult(
             GAME_RESULT_ENUM gameResult ,
             PLAYER_INDEX_ENUM localPlayerIndex ,

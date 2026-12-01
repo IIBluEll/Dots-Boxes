@@ -25,6 +25,7 @@ namespace DotsAndBoxes.Gameplay
         public DateTimeOffset? MatchStartUtc => HasServerSnapshot ? _currentSnapshot.MatchStartUtc : null;
 
         public DateTimeOffset? TurnDeadLineUtc => HasServerSnapshot ? _currentSnapshot.TurnDeadlineUtc : null;
+        public double? TurnDurationSeconds => HasServerSnapshot ? _currentSnapshot.TurnDurationSeconds : null;
 
         public SERVER_MATCH_STATE_ENUM MatchState
         {
@@ -155,21 +156,14 @@ namespace DotsAndBoxes.Gameplay
             return (int)Math.Ceiling(remainingTime.TotalSeconds);
         }
 
-        public int GetTurnCountdownNumber(DateTimeOffset utcNow)
+        public double GetTurnRemainingSeconds(DateTimeOffset utcNow)
         {
             if ( MatchState != SERVER_MATCH_STATE_ENUM.ACTIVE || !TurnDeadLineUtc.HasValue )
             {
                 return 0;
             }
 
-            TimeSpan remainingTime = TurnDeadLineUtc.Value - utcNow;
-
-            if ( remainingTime <= TimeSpan.Zero )
-            {
-                return 0;
-            }
-
-            return (int)Math.Ceiling(remainingTime.TotalSeconds);
+            return Math.Max(0, (TurnDeadLineUtc.Value - utcNow).TotalSeconds);
         }
 
         public bool TrySetPreviewEdge(int edgeId)

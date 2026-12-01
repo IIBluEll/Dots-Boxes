@@ -9,11 +9,12 @@ namespace DotsAndBoxes.Server.Tests.Matches
         private static readonly DateTimeOffset INITIAL_UTC =
             new DateTimeOffset(2026 , 8 , 18 , 0 , 0 , 0 , TimeSpan.Zero);
 
-        [Test]
-        public async Task JoinAndReady_BothPlayers_StartsSharedCountdownThenActivatesMatch()
+        [TestCase(20)]
+        [TestCase(32)]
+        public async Task JoinAndReady_BothPlayers_StartsSharedCountdownThenActivatesMatch(int turnDurationSeconds)
         {
             DateTimeOffset currentUtc = INITIAL_UTC;
-            MatchRoom room = CreateRoom(() => currentUtc);
+            MatchRoom room = CreateRoom(() => currentUtc, turnDurationSeconds);
 
             MatchRoomUpdateResult firstJoin =
                 await room.MarkPlayerJoined_async(room.PlayerOne.UserId);
@@ -62,7 +63,8 @@ namespace DotsAndBoxes.Server.Tests.Matches
                 Assert.That(beforeStart , Is.Null);
                 Assert.That(activeSnapshot!.MatchState , Is.EqualTo(SERVER_MATCH_STATE_ENUM.ACTIVE));
                 Assert.That(activeSnapshot.Revision , Is.EqualTo(4));
-                Assert.That(activeSnapshot.TurnDeadlineUtc , Is.EqualTo(expectedStartUtc.AddSeconds(20)));
+                Assert.That(activeSnapshot.TurnDeadlineUtc , Is.EqualTo(expectedStartUtc.AddSeconds(turnDurationSeconds)));
+                Assert.That(activeSnapshot.TurnDurationSeconds , Is.EqualTo(turnDurationSeconds));
             });
         }
 
@@ -181,14 +183,14 @@ namespace DotsAndBoxes.Server.Tests.Matches
             });
         }
 
-        private static MatchRoom CreateRoom(Func<DateTimeOffset> utcNowProvider)
+        private static MatchRoom CreateRoom(Func<DateTimeOffset> utcNowProvider, int turnDurationSeconds = 20)
         {
             return new MatchRoom(
                 Guid.NewGuid() ,
                 new MatchPlayer(Guid.NewGuid()) ,
                 new MatchPlayer(Guid.NewGuid()) ,
                 PLAYER_INDEX_ENUM.PLAYER_ONE ,
-                TimeSpan.FromSeconds(20) ,
+                TimeSpan.FromSeconds(turnDurationSeconds) ,
                 3 ,
                 utcNowProvider ,
                 new Random(1234) ,

@@ -202,6 +202,14 @@ namespace DotsAndBoxes.Gameplay
                 {
                     _gameSession.Dispose();
                 }
+                else if ( _gameSession is AiGameSession )
+                {
+                    OnlineSessionProvider sessionProvider = OnlineSessionProvider.Instance;
+                    if ( sessionProvider != null && ReferenceEquals(sessionProvider.GameSession, _gameSession) )
+                    {
+                        sessionProvider.ResetGameSession();
+                    }
+                }
 
                 _gameSession = null;
                 _ownsGameSession = false;
@@ -222,6 +230,15 @@ namespace DotsAndBoxes.Gameplay
             _gameSession = sessionProvider.GameSession;
             _ownsGameSession = false;
             _useOnlineSession = true;
+            if ( _gameBoardView != null )
+            {
+                _gameBoardView.ShowPlayerNames(sessionProvider.LocalDisplayName, sessionProvider.OpponentDisplayName);
+            }
+
+            if ( _resultUI != null )
+            {
+                _resultUI.ShowPlayerNames(sessionProvider.LocalDisplayName, sessionProvider.OpponentDisplayName);
+            }
         }
 
         private async Task StartOnlineSession_async()

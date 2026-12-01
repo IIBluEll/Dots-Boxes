@@ -329,14 +329,12 @@ namespace DotsAndBoxes.Gameplay
                 return;
             }
 
-            int turnCountdownNumber = _model.GetTurnCountdownNumber(utcNow);
-
-            _view.ShowTurnTimer(turnCountdownNumber);
+            _view.ShowTurnTimer(_model.GetTurnRemainingSeconds(utcNow), _model.TurnDurationSeconds);
         }
 
         private void RefreshConnectionState()
         {
-            bool hasOnlineSession = _session != null && !IsSharedLocalGame();
+            bool hasOnlineSession = _session != null && !IsSharedLocalGame() && !(_session is AiGameSession);
 
             _view.SetConnectionStateVisible(hasOnlineSession);
 

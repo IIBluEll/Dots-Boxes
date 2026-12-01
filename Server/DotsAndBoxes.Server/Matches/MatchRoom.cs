@@ -591,6 +591,7 @@ namespace DotsAndBoxes.Server.Matches
                 PlayerTwoScore = BOARD.PlayerTwoScore ,
 
                 TurnDeadlineUtc = TurnDeadlineUtc ,
+                TurnDurationSeconds = TURN_DURATION.TotalSeconds ,
                 PlayerOneTimeoutCount = PlayerOneTimeoutCount ,
                 PlayerTwoTimeoutCount = PlayerTwoTimeoutCount ,
 
